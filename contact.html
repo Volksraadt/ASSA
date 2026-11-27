@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — RUPA®</title>
+  <meta name="description" content="Start a project with RUPA®, a fictional production studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body class="sub" data-page="contact">
+  <div class="grain grain--sub" aria-hidden="true"></div>
+  <div data-site-header></div>
+
+  <main class="contact">
+    <section class="contact__left">
+      <h1 class="ptitle" aria-label="Say hi"><span class="line">Say</span><span class="line">hi.</span></h1>
+      <a class="bigmail" href="mailto:hello@rupa.example" data-cursor="MAIL">hello@rupa.example</a>
+      <div class="cities">
+        <div class="city"><span class="label">Jakarta — GMT+7</span><div class="dial" data-dial="Asia/Jakarta"><i class="h"></i><i class="m"></i><i class="s"></i></div><span class="city__clock" data-clock="Asia/Jakarta"></span></div>
+        <div class="city"><span class="label">Lisbon — GMT+0</span><div class="dial" data-dial="Europe/Lisbon"><i class="h"></i><i class="m"></i><i class="s"></i></div><span class="city__clock" data-clock="Europe/Lisbon"></span></div>
+      </div>
+    </section>
+
+    <form class="form" id="brief" novalidate>
+      <div class="step" data-reveal>
+        <span class="step__n">01 / 04</span>
+        <h3>What do you need?</h3>
+        <div class="chips" id="needs"></div>
+      </div>
+      <div class="step range" data-reveal>
+        <span class="step__n">02 / 04</span>
+        <h3>Rough budget</h3>
+        <output id="budgetOut">$40k</output>
+        <input type="range" id="budget" min="10" max="500" step="10" value="40" aria-label="Budget in thousands of dollars" />
+      </div>
+      <div class="step" data-reveal>
+        <span class="step__n">03 / 04</span>
+        <h3>When?</h3>
+        <div class="chips" id="when"></div>
+      </div>
+      <div class="step" data-reveal>
+        <span class="step__n">04 / 04</span>
+        <h3>About you</h3>
+        <label class="field"><input id="fname" placeholder=" " autocomplete="name" /><span>Name</span></label>
+        <label class="field"><input id="femail" type="email" placeholder=" " autocomplete="email" /><span>Email</span></label>
+        <label class="field"><textarea id="fmsg" rows="3" placeholder=" "></textarea><span>Tell us the idea (or the problem)</span></label>
+      </div>
+      <p class="summary" id="summary"></p>
+      <button class="send" type="submit" data-cursor="SEND">Send brief <i>→</i></button>
+      <p class="sent" role="status">Your mail app should be open with the brief. Talk soon.</p>
+    </form>
+  </main>
+
+  <div data-site-footer></div>
+  <script src="projects.js"></script>
+  <script src="gl.js"></script>
+  <script src="site.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>

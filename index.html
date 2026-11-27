@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="is-loading">
+<body class="is-home is-loading" data-page="home">
   <!-- Loader -->
   <div class="loader" aria-hidden="true">
     <div class="loader__count"><span id="loaderCount">000</span></div>
@@ -23,29 +23,14 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
-  <header class="top">
-    <a class="brand" href="#" data-close aria-label="RUPA home">
-      <svg class="brand__logo" viewBox="0 0 120 80" aria-hidden="true">
-        <path d="M14 40c0-18 20-30 46-30s46 12 46 30-20 30-46 30S14 58 14 40z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-        <path d="M8 46c10 14 34 22 58 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-        <text x="60" y="49" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="26" fill="currentColor" font-style="italic">RP</text>
-      </svg>
-      <p class="brand__tag">RUPA® is a full-service production studio that makes brands feel current. We don't follow the feed. We interrupt it.</p>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <button class="nav__link" data-panel="work"><span data-scramble>WORK</span></button>
-      <button class="nav__link" data-panel="about"><span data-scramble>ABOUT</span></button>
-      <button class="nav__link" data-panel="lore"><span data-scramble>RUPA® LORE</span></button>
-      <button class="nav__link" data-panel="contact"><span data-scramble>CONTACT</span></button>
-    </nav>
-  </header>
+  <div data-site-header></div>
 
   <main class="hero">
     <div class="hero__meta">
       <span class="hero__index" id="heroIndex">01 / 12</span>
       <span class="hero__time" id="heroTime">00:00:00</span>
     </div>
-    <h1 class="hero__title">
+    <h1 class="hero__title" data-cursor="OPEN">
       <span id="heroTitle">RUPA® x NIGHTSWIM</span>
       <small class="hero__sub" id="heroSub">[CAMPAIGN FILM — SUMMER CAPSULE]</small>
     </h1>
@@ -61,55 +46,9 @@
     <div class="strip__progress"><span id="stripProgress"></span></div>
   </section>
 
-  <!-- Panels -->
-  <div class="panel" id="panel-work" role="dialog" aria-label="Work" aria-hidden="true">
-    <div class="panel__inner">
-      <div class="panel__head"><span>INDEX — SELECTED WORK</span><button class="panel__close" data-close>CLOSE [ESC]</button></div>
-      <ol class="worklist" id="worklist"></ol>
-      <div class="worklist__preview" id="workPreview"><img alt="" /></div>
-    </div>
-  </div>
-
-  <div class="panel" id="panel-about" role="dialog" aria-label="About" aria-hidden="true">
-    <div class="panel__inner">
-      <div class="panel__head"><span>ABOUT</span><button class="panel__close" data-close>CLOSE [ESC]</button></div>
-      <p class="bigtext reveal">We are a small crew of directors, editors, producers and troublemakers. We build films, campaigns and moments that cut through the scroll.</p>
-      <div class="cols reveal">
-        <div><h3>Services</h3><ul><li>Creative direction</li><li>Film &amp; commercial production</li><li>Post &amp; finishing</li><li>Social-first content</li><li>Music videos</li></ul></div>
-        <div><h3>Based</h3><ul><li>Jakarta</li><li>Lisbon</li><li>Anywhere with a power outlet</li></ul></div>
-        <div><h3>Since</h3><ul><li>Est. 2019</li><li>140+ projects</li><li>0 boring ones (allegedly)</li></ul></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="panel" id="panel-lore" role="dialog" aria-label="Lore" aria-hidden="true">
-    <div class="panel__inner">
-      <div class="panel__head"><span>RUPA® LORE</span><button class="panel__close" data-close>CLOSE [ESC]</button></div>
-      <ol class="lore">
-        <li class="reveal"><span>I.</span>It started with a borrowed camera and a rooftop with no permit.</li>
-        <li class="reveal"><span>II.</span>Rule one: if it looks like an ad, start again.</li>
-        <li class="reveal"><span>III.</span>Rule two: the cat always gets the final take.</li>
-        <li class="reveal"><span>IV.</span>We shoot fast, cut slow, and argue about kerning at 3 AM.</li>
-        <li class="reveal"><span>V.</span>Culture moves. We move first.</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="panel" id="panel-contact" role="dialog" aria-label="Contact" aria-hidden="true">
-    <div class="panel__inner">
-      <div class="panel__head"><span>CONTACT</span><button class="panel__close" data-close>CLOSE [ESC]</button></div>
-      <a class="mail reveal" href="mailto:hello@rupa.example">hello@rupa.example</a>
-      <div class="cols reveal">
-        <div><h3>New business</h3><ul><li>work@rupa.example</li></ul></div>
-        <div><h3>Careers</h3><ul><li>join@rupa.example</li></ul></div>
-        <div><h3>Social</h3><ul><li><a href="#">Instagram</a></li><li><a href="#">Vimeo</a></li><li><a href="#">TikTok</a></li></ul></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel">VIEW</span></div>
-
   <script src="projects.js"></script>
+  <script src="gl.js"></script>
+  <script src="site.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

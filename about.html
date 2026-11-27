@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — RUPA®</title>
+  <meta name="description" content="About RUPA®, a fictional production studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body class="sub" data-page="about">
+  <div class="grain grain--sub" aria-hidden="true"></div>
+  <div data-site-header></div>
+
+  <main>
+    <section class="phead">
+      <h1 class="ptitle" aria-label="About the studio"><span class="line">About</span><span class="line">the studio</span></h1>
+      <div class="phead__meta"><span class="label">Est. 2019</span><span class="label">Jakarta — Lisbon</span></div>
+    </section>
+
+    <p class="statement" id="statement">We are a small crew of directors, editors, producers and troublemakers. We make films, campaigns and moments for brands that would rather be talked about than scrolled past. No templates, no safe middle, no stock music.</p>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+    <section class="stats" aria-label="Studio in numbers">
+      <div class="stat" data-reveal><span class="label">Projects shipped</span><span class="stat__n" data-count="140" data-suffix="+">0</span></div>
+      <div class="stat" data-reveal><span class="label">Countries filmed in</span><span class="stat__n" data-count="19">0</span></div>
+      <div class="stat" data-reveal><span class="label">Directors on roster</span><span class="stat__n" data-count="12">0</span></div>
+      <div class="stat" data-reveal><span class="label">Cats on set</span><span class="stat__n" data-count="7">0</span></div>
+    </section>
+
+    <div class="sectionhead"><h2 data-reveal>What we do</h2><span class="label">05 disciplines</span></div>
+    <section class="services" id="services"></section>
+
+    <div class="sectionhead"><h2 data-reveal>The crew</h2><span class="label">Hover to meet them</span></div>
+    <section class="team" id="team"></section>
+  </main>
+
+  <div data-site-footer></div>
+  <script src="projects.js"></script>
+  <script src="gl.js"></script>
+  <script src="site.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>

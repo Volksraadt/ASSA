@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project — RUPA®</title>
+  <meta name="description" content="Case study from RUPA®, a fictional production studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+</head>
+<body class="sub" data-page="project">
+  <div class="grain grain--sub" aria-hidden="true"></div>
+  <div data-site-header></div>
+
+  <main>
+    <section class="case-hero">
+      <canvas id="caseCanvas" aria-hidden="true"></canvas>
+      <div class="case-hero__text">
+        <span class="label" id="caseKicker">CASE STUDY</span>
+        <h1 class="case-hero__title ptitle" id="caseTitle"></h1>
+        <div class="case-meta" id="caseMeta"></div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <aside class="credits" data-reveal>
+        <span class="label">Credits</span>
+        <dl id="credits"></dl>
+      </aside>
+      <div>
+        <p class="case-lede" id="caseLede" data-reveal></p>
+        <div class="case-copy" data-reveal>
+          <p>The brief was one line long. We answered it with a treatment, a mood reel and a very long voice note recorded on a scooter. Everything after that was a series of small, stubborn decisions: shoot it practical, keep the crew tiny, and never let the product upstage the feeling.</p>
+          <p>We spent more time in pre-production than on set. Locations were scouted twice, once by day and once by night, and every frame was blocked on a phone before a real camera came out of its case.</p>
+          <p>In the edit we cut out everything that explained itself. What was left is short, a bit strange, and impossible to scroll past. The client called it "not what we asked for, but exactly what we wanted", which we have since printed on a mug.</p>
+          <p>Delivered as a hero film, cut-downs for every placement and a set of loops built to live on a phone screen without sound.</p>
+        </div>
+        <blockquote class="quote" data-reveal>"They didn't make an ad. They made the thing people sent each other instead of the ad."<cite class="label">— Head of Brand (fictional)</cite></blockquote>
+      </div>
+    </section>
+
+    <section class="hscroll" id="hscroll">
+      <div class="hscroll__sticky">
+        <div class="hscroll__head"><span class="label">Stills</span><span class="label" id="stillCount"></span></div>
+        <div class="hscroll__track" id="stills"></div>
+        <div class="hscroll__bar"><span id="stillBar"></span></div>
+      </div>
+    </section>
+
+    <a class="next" id="next" data-cursor="NEXT">
+      <div class="next__fill"><canvas id="nextCanvas" aria-hidden="true"></canvas></div>
+      <div class="next__inner">
+        <div><span class="label">Next project</span><div class="next__title" id="nextTitle"></div></div>
+        <span class="label" id="nextSub"></span>
+      </div>
+    </a>
+  </main>
+
+  <div data-site-footer></div>
+  <script src="projects.js"></script>
+  <script src="gl.js"></script>
+  <script src="site.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>

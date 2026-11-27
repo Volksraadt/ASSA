@@ -13,6 +13,18 @@ All names, copy, projects and visuals are **original placeholders**. "RUPA®" an
 - Custom blend-mode cursor with context labels (NEXT / PLAY / OPEN)
 - Responsive, respects `prefers-reduced-motion`
 
+## Pages
+| Page | Layout & signature elements |
+|---|---|
+| `index.html` | Full-bleed reel, bracketed filmstrip, autoplay, loader |
+| `work.html` | Asymmetric 12-col grid ↔ list view toggle, category filter chips with counts, cursor-following preview in list view |
+| `project.html?p=<slug>` | Live shader hero + meta bar, sticky credits column, scroll-pinned horizontal stills gallery, "next project" hover-fill |
+| `about.html` | Scroll-lit word-by-word statement, outline/solid marquee, animated counters, services accordion, crew grid |
+| `lore.html` | Sticky scrambling year + crossfading frame, chapter timeline, read progress bar, house rules with rotating stamp |
+| `contact.html` | Sticky "Say hi" + analog/digital city clocks, 4-step brief builder (chips, budget slider, floating-label fields) that opens a pre-filled email |
+
+Shared: `site.js` (header, footer, cursor, text scramble, curtain page transitions, scroll reveals), `gl.js` (shader renderer), `pages.css` / `pages.js` (subpages).
+
 ## Run
 No build step. Open `index.html`, or serve the folder:
 
