@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Album — RUPA®</title>
+  <meta name="description" content="Behind-the-scenes photo album from RUPA®, a fictional studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="hover.css" />
+  <link rel="stylesheet" href="pages2.css" />
+</head>
+<body class="sub" data-page="album">
+  <div class="grain grain--sub" aria-hidden="true"></div>
+  <div data-site-header></div>
+
+  <main>
+    <section class="phead">
+      <h1 class="ptitle" aria-label="Album"><span class="line">Album</span></h1>
+      <div class="phead__meta"><span class="label">Behind the scenes</span><span class="label" id="albumCount"></span></div>
+    </section>
+    <nav class="rolls" id="rolls" aria-label="Film rolls"></nav>
+    <section class="album" id="album"></section>
+  </main>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <div class="lightbox__top"><span class="label" id="lbCount"></span><button class="lightbox__close label" id="lbClose">CLOSE [ESC]</button></div>
+    <figure class="lightbox__fig"><img id="lbImg" alt="" /><figcaption id="lbCap" class="label"></figcaption></figure>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous photo" data-cursor="PREV">←</button>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next photo" data-cursor="NEXT">→</button>
+    <div class="lightbox__strip" id="lbStrip"></div>
+  </div>
+
+  <div data-site-footer></div>
+  <script src="projects.js"></script>
+  <script src="gl.js"></script>
+  <script src="site.js"></script>
+  <script src="pages.js"></script>
+  <script src="pages2.js"></script>
+</body>
+</html>

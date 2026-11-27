@@ -8,6 +8,7 @@
   /* ---------- text scramble ---------- */
   const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789®*#/";
   function scramble(el, text, dur = 700) {
+    el._final = text;
     if (reduced) { el.textContent = text; return; }
     const start = performance.now(), len = text.length;
     cancelAnimationFrame(el._raf);
@@ -36,7 +37,30 @@
       ${NAV.map(([k, label, href]) => `<a class="nav__link${(page === k || (page === "project" && k === "work")) ? " is-active" : ""}" href="${href}"><span data-scramble>${label}</span></a>`).join("")}
     </nav>
   </header>`;
-  $$("[data-scramble]").forEach(el => { const txt = el.textContent; el.parentElement.addEventListener("mouseenter", () => scramble(el, txt, 450)); });
+  /* full-screen menu with every page */
+  const ALL = [["index.html", "Home", "Reel & filmstrip"], ["work.html", "Work", "Selected projects"], ["showreel.html", "Showreel", "Watch the cut"], ["directors.html", "Directors", "The roster"],
+    ["album.html", "Album", "Behind the scenes"], ["journal.html", "Journal", "Notes & news"], ["about.html", "About", "The studio"], ["lore.html", "Lore", "Our history"],
+    ["careers.html", "Careers", "Join the crew"], ["contact.html", "Contact", "Start a project"]];
+  const navEl = $(".nav");
+  if (navEl) {
+    const btn = document.createElement("button");
+    btn.className = "nav__link nav__menu"; btn.setAttribute("aria-expanded", "false"); btn.innerHTML = `<span data-scramble>MENU</span><i></i>`;
+    navEl.appendChild(btn);
+    const menu = document.createElement("div");
+    menu.className = "menu"; menu.setAttribute("aria-hidden", "true");
+    const here = location.pathname.split("/").pop() || "index.html";
+    menu.innerHTML = `<div class="menu__inner"><span class="label">Index — ${ALL.length} pages</span><ol class="menu__list">${ALL.map(([h, n, d], i) =>
+      `<li style="--i:${i}"><a href="${h}" data-label="${n}"${h === here ? ' aria-current="page"' : ""}><span class="menu__n">${String(i + 1).padStart(2, "0")}</span><span class="menu__name">${n}</span><span class="menu__desc">${d}</span></a></li>`).join("")}</ol></div>`;
+    document.body.appendChild(menu);
+    const toggle = open => {
+      menu.classList.toggle("is-open", open); menu.setAttribute("aria-hidden", String(!open));
+      btn.setAttribute("aria-expanded", String(open)); document.documentElement.classList.toggle("menu-open", open);
+      scramble($("span", btn), open ? "CLOSE" : "MENU", 350);
+    };
+    btn.addEventListener("click", () => toggle(!menu.classList.contains("is-open")));
+    addEventListener("keydown", e => { if (e.key === "Escape") toggle(false); });
+  }
+  $$("[data-scramble]").forEach(el => { el.parentElement.addEventListener("mouseenter", () => scramble(el, el._final || el.textContent, 450)); });
 
   /* hide header on scroll down, bring it back on scroll up (subpages) */
   if (page !== "home") {
@@ -56,7 +80,8 @@
       <div class="foot__row">
         <a class="foot__cta" href="contact.html" data-cursor="SAY HI" data-label="CONTACT">Got a brief?<br><em>Let's cut through.</em></a>
         <div class="foot__cols">
-          <div><h4>Pages</h4>${NAV.map(([, l, h]) => `<a href="${h}">${l}</a>`).join("")}</div>
+          <div><h4>Pages</h4>${ALL.slice(1, 6).map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</div>
+          <div><h4>&nbsp;</h4>${ALL.slice(6).map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</div>
           <div><h4>Studios</h4><span>Jakarta <b data-clock="Asia/Jakarta"></b></span><span>Lisbon <b data-clock="Europe/Lisbon"></b></span></div>
           <div><h4>Social</h4><a href="#">Instagram</a><a href="#">Vimeo</a><a href="#">TikTok</a></div>
         </div>

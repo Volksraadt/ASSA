@@ -116,3 +116,28 @@ body.is-loading .strip{opacity:0;transform:translateY(30px)}
 .curtain__label{font-weight:800;font-size:clamp(28px,5vw,80px);letter-spacing:-.04em;opacity:0;transition:opacity .3s .25s}
 .curtain.is-covering .curtain__label{opacity:1}
 .cursor.is-down{transform-origin:center}
+
+/* ---------- full-screen menu (shared) ---------- */
+.nav__menu{display:inline-flex;align-items:center;gap:8px}
+.nav__menu i{width:14px;height:8px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;transition:transform .5s var(--ease),height .3s}
+.nav__menu[aria-expanded="true"] i{height:2px;border-bottom:0;transform:rotate(180deg)}
+.nav__menu::after{display:none}
+.menu{position:fixed;inset:0;z-index:18;background:#0a0a0a;clip-path:circle(0 at calc(100% - 40px) 34px);transition:clip-path .9s var(--ease);overflow-y:auto;overscroll-behavior:contain}
+.menu.is-open{clip-path:circle(150% at calc(100% - 40px) 34px)}
+html.menu-open,html.menu-open body{overflow:hidden}
+.menu__inner{padding:clamp(130px,14vh,170px) var(--gutter) var(--gutter)}
+.menu__list{margin-top:18px;border-top:1px solid var(--line)}
+.menu__list li{border-bottom:1px solid var(--line);opacity:0;transform:translateY(30px);transition:opacity .6s var(--ease-out),transform .8s var(--ease-out)}
+.menu.is-open .menu__list li{opacity:1;transform:none;transition-delay:calc(.25s + var(--i) * 40ms)}
+.menu__list a{display:grid;grid-template-columns:3.5em 1fr auto;align-items:baseline;gap:12px;padding:clamp(6px,.9vw,12px) 0;position:relative}
+.menu__n,.menu__desc{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.menu__name{font-weight:800;font-size:clamp(30px,5.2vw,82px);line-height:.95;letter-spacing:-.045em;text-transform:uppercase;transition:transform .5s var(--ease-out),color .3s,-webkit-text-stroke .3s}
+.menu__list a[aria-current] .menu__name{-webkit-text-stroke:1px #fff;color:transparent}
+.menu__list:hover .menu__name{color:rgba(255,255,255,.22)}
+.menu__list a:hover .menu__name{color:#fff;transform:translateX(24px) skewX(-8deg)}
+.menu__list a::before{content:"";position:absolute;left:0;top:50%;width:14px;height:14px;margin-top:-7px;background:#fff;border-radius:50%;transform:scale(0);transition:transform .4s var(--ease-out)}
+.menu__list a:hover::before{transform:scale(1)}
+.menu__list a:hover .menu__n{opacity:0}
+@media (max-width:600px){.menu__desc{display:none}.menu__list a{grid-template-columns:2.4em 1fr}}
+
+.label{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
