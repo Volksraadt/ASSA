@@ -175,7 +175,7 @@
 .chapter p{color:rgba(255,255,255,.78);font-size:16px;line-height:1.6;max-width:46ch}
 .rules{margin:clamp(60px,9vw,140px) var(--gutter) 0;position:relative}
 .rules ol{counter-reset:r}
-.rules li{display:grid;grid-template-columns:4em 1fr;gap:12px;border-top:1px solid var(--line);padding:clamp(16px,2vw,28px) 0;font-weight:800;font-size:clamp(24px,3.8vw,62px);line-height:1;letter-spacing:-.035em}
+.rules li{display:grid;grid-template-columns:7rem 1fr;gap:12px;border-top:1px solid var(--line);padding:clamp(16px,2vw,28px) 0;font-weight:800;font-size:clamp(24px,3.8vw,62px);line-height:1;letter-spacing:-.035em}
 .rules li::before{counter-increment:r;content:"RULE " counter(r,decimal-leading-zero);font-family:var(--mono);font-weight:400;font-size:11px;color:var(--muted);padding-top:.5em;letter-spacing:0}
 .rules li:last-child{border-bottom:1px solid var(--line)}
 .stamp{position:absolute;right:0;top:-70px;width:clamp(110px,12vw,170px);aspect-ratio:1;animation:spin 18s linear infinite}

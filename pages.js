@@ -83,7 +83,7 @@
       const pr = Math.min(1, Math.max(0, -r.top / max));
       track.style.transform = `translateX(${-pr * Math.max(0, track.scrollWidth - innerWidth)}px)`;
       bar.style.transform = `scaleX(${pr})`;
-      $$("img", track).forEach((im, k) => im.style.transform = `scale(1.15) translateX(${(pr - k / frames.length) * -8}%)`);
+      $$(".still", track).forEach((f, k) => $$("img", f).forEach(im => im.style.transform = `scale(1.15) translateX(${(pr - k / frames.length) * -8}%)`));
     };
     addEventListener("resize", () => { size(); onScroll(); }); addEventListener("scroll", onScroll, { passive: true });
     $$("img", track).forEach(im => im.complete ? 0 : im.addEventListener("load", size));

@@ -23,6 +23,9 @@ All names, copy, projects and visuals are **original placeholders**. "RUPA®" an
 | `lore.html` | Sticky scrambling year + crossfading frame, chapter timeline, read progress bar, house rules with rotating stamp |
 | `contact.html` | Sticky "Say hi" + analog/digital city clocks, 4-step brief builder (chips, budget slider, floating-label fields) that opens a pre-filled email |
 
+Hover signatures (`hover.css` / `hover.js`), one per page:
+home = filmstrip dock-swell + RGB glitch · work = 3D tilt with glare + rolling-letter titles · project = colour spotlight on grayscale stills + scrambling credits · about = liquid SVG-displacement portraits + inverting service rows · lore = wave headings + rules that turn into outline tickers · contact = magnetic buttons + bouncing email letters.
+
 Shared: `site.js` (header, footer, cursor, text scramble, curtain page transitions, scroll reveals), `gl.js` (shader renderer), `pages.css` / `pages.js` (subpages).
 
 ## Run

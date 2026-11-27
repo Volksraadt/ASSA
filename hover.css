@@ -1,0 +1,90 @@
+/* Page-specific hover animations. Each page gets its own signature move. */
+
+/* shared: per-letter split */
+.hx-ch{display:inline-block;white-space:pre;will-change:transform}
+
+/* ================= HOME: filmstrip "dock" + RGB glitch ================= */
+@media (hover:hover) and (min-width:1100px){.is-home .strip__track{overflow:visible}}
+.is-home .thumb{transform-origin:50% 100%;transition:transform .35s var(--ease-out)}
+.is-home .thumb:hover{z-index:2}
+.is-home .thumb:hover img{animation:hx-glitch .45s steps(2) 1}
+@keyframes hx-glitch{
+  0%{clip-path:inset(0 0 0 0);transform:scale(1.12) translate(0,0);filter:drop-shadow(4px 0 0 rgba(255,40,80,.85)) drop-shadow(-4px 0 0 rgba(0,240,255,.85))}
+  20%{clip-path:inset(18% 0 52% 0);transform:scale(1.12) translate(-6px,0)}
+  40%{clip-path:inset(62% 0 8% 0);transform:scale(1.12) translate(6px,0)}
+  60%{clip-path:inset(30% 0 30% 0);transform:scale(1.12) translate(-3px,0);filter:drop-shadow(-3px 0 0 rgba(255,40,80,.85)) drop-shadow(3px 0 0 rgba(0,240,255,.85))}
+  80%{clip-path:inset(0 0 0 0);transform:scale(1.12) translate(2px,0)}
+  100%{clip-path:inset(0 0 0 0);transform:scale(1.12);filter:none}
+}
+.is-home .hero__title #heroTitle{transition:letter-spacing .6s var(--ease-out)}
+.is-home .hero__title:hover #heroTitle{letter-spacing:.02em}
+
+/* ================= WORK: 3D tilt + glare, rolling letters ================= */
+[data-page="work"] .grid{perspective:1200px}
+[data-page="work"] .card__media{transform-style:preserve-3d;transition:transform .6s var(--ease-out);will-change:transform}
+[data-page="work"] .card:hover .card__media{transition:transform .12s linear}
+.glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:soft-light;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.9),rgba(255,255,255,0) 45%)}
+[data-page="work"] .card:hover .glare{opacity:1}
+.roll{display:inline-block;overflow:hidden;line-height:1.08;vertical-align:bottom;padding-bottom:.02em}
+.roll .hx-ch{text-shadow:0 1.08em 0 currentColor;transition:transform .55s var(--ease)}
+.card:hover .roll .hx-ch{transform:translateY(-1.08em)}
+
+/* ================= PROJECT: colour spotlight + scramble credits ================= */
+.still__lit{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(0 at var(--sx,50%) var(--sy,50%));transition:clip-path .55s var(--ease-out);pointer-events:none}
+[data-page="project"] .still > img:first-child{filter:grayscale(1) brightness(.55);transition:filter .6s}
+[data-page="project"] .still:hover .still__lit{clip-path:circle(140px at var(--sx,50%) var(--sy,50%))}
+[data-page="project"] .still:hover figcaption{opacity:0}
+[data-page="project"] .still figcaption{transition:opacity .3s;z-index:2}
+.credits dt,.credits dd{position:relative;transition:color .3s}
+.credits dd::before{content:"";position:absolute;left:-6px;right:-6px;top:-3px;bottom:-3px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease);z-index:-1}
+.credits dd{z-index:0}
+.credits dd:hover{color:#000}
+.credits dd:hover::before{transform:scaleX(1);transform-origin:left}
+
+/* ================= ABOUT: liquid portraits + inverting service rows ================= */
+.member__img.is-liquid img{filter:url(#hx-liquid) grayscale(0)}
+.svc__btn{position:relative;isolation:isolate}
+.svc__btn::before{content:"";position:absolute;left:calc(var(--gutter) * -1);right:calc(var(--gutter) * -1);top:0;bottom:0;background:#fff;z-index:-1;
+  transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
+.svc__btn:hover::before{transform:scaleY(1)}
+.svc__btn > *{transition:color .35s,transform .55s var(--ease-out)}
+.svc__btn:hover > *{color:#000}
+.svc__btn:hover .svc__name{transform:translateX(18px)}
+.svc__btn:hover .svc__plus::before,.svc__btn:hover .svc__plus::after{background:#000}
+.services{overflow-x:clip}
+.stat{transition:background .5s}
+.stat:hover{background:rgba(255,255,255,.06)}
+.stat:hover .stat__n{animation:hx-pop .6s var(--ease-out)}
+@keyframes hx-pop{0%{transform:none}40%{transform:translateY(-8px) skewX(-6deg)}100%{transform:none}}
+
+/* ================= LORE: wave headings + ticker rules ================= */
+.chapter h3 .hx-ch{transition:transform .5s var(--ease-out),color .3s}
+.chapter:hover h3 .hx-ch{animation:hx-wave .8s var(--ease-out) both;animation-delay:calc(var(--i) * 22ms)}
+@keyframes hx-wave{0%{transform:none}35%{transform:translateY(-.22em) rotate(-4deg)}100%{transform:none}}
+.chapter:hover{opacity:1}
+.rules li{position:relative;overflow:hidden}
+.rule__static{transition:opacity .25s,transform .5s var(--ease-out)}
+.rule__tick{position:absolute;left:7rem;right:0;overflow:hidden;top:50%;transform:translateY(-50%);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+.rule__tick span{display:inline-block;animation:marq 7s linear infinite;animation-play-state:paused;-webkit-text-stroke:1px #fff;color:transparent}
+.rules li:hover .rule__static{opacity:0;transform:translateY(-30%)}
+.rules li:hover .rule__tick{opacity:1}
+.rules li:hover .rule__tick span{animation-play-state:running}
+.rules li:hover{background:rgba(255,255,255,.04)}
+
+/* ================= CONTACT: magnetic buttons + bouncing email ================= */
+[data-magnetic]{transition:transform .5s var(--ease-out)}
+[data-magnetic].is-pulled{transition:transform .15s linear}
+.bigmail .hx-ch{transition:transform .3s}
+.bigmail:hover .hx-ch{animation:hx-bounce .7s var(--ease-out) both;animation-delay:calc(var(--i) * 28ms)}
+@keyframes hx-bounce{0%{transform:none}30%{transform:translateY(-.28em) scaleY(1.08)}55%{transform:translateY(.04em) scaleY(.94)}100%{transform:none}}
+.city{transition:border-color .4s,background .4s}
+.city:hover{border-color:#fff;background:rgba(255,255,255,.04)}
+.city:hover .dial{animation:hx-spin 1.2s var(--ease) 1}
+@keyframes hx-spin{to{transform:rotate(360deg)}}
+
+@media (hover:none),(prefers-reduced-motion:reduce){
+  .is-home .thumb{transform:none!important}
+  [data-page="work"] .card__media{transform:none!important}
+  [data-magnetic]{transform:none!important}
+}
